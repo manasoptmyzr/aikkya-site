@@ -9,7 +9,7 @@ The same prompt works in ChatGPT's Codex app and in Claude's desktop app.
 ```
 I'm Avijeet. Our friend Manas built the website for our farm stay, Aikkya, and added me to its GitHub repository, manasoptmyzr/aikkya-site. I'm not technical. Please set up this Mac so I can change the website just by talking to you. Explain each step in one plain sentence. When something needs my password or a login, tell me what will pop up and let me do it myself. Never ask me to type a password into this chat. If you need my approval to use the internet or install something, tell me why in plain words.
 
-1. Check what's already on this Mac: git, Node.js (22.12 or newer) and the GitHub CLI (gh). Install only what's missing:
+1. Check what's already on this Mac: git, Node.js (22.23.4 or newer) and the GitHub CLI (gh). Install only what's missing:
    - git: run `xcode-select --install` and tell me to click Install in the window that appears (it can take about 10 minutes).
    - Node.js: download the official macOS installer for the current LTS version from nodejs.org and open it, so I can click through it.
    - GitHub CLI: download the official macOS installer (.pkg) from the latest release on github.com/cli/cli and open it.
