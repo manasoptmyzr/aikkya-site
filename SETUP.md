@@ -49,7 +49,7 @@ The site's address is **https://www.aikkya.in**. `aikkya.in`, `aikkya.com` and `
 ## 3. Their Mac
 
 1. **Claude:** install the desktop app from claude.ai/download and sign in with their account (Pro or higher for the Code tab).
-2. **Node.js:** the LTS installer from nodejs.org (22.23.4 or newer).
+2. **Node.js:** the LTS installer from nodejs.org (22.12 or newer).
 3. **Git:** open Terminal and run `xcode-select --install`.
 4. **GitHub CLI:** the macOS installer from cli.github.com. Then:
 
