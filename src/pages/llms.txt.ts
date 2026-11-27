@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site: base }) => {
 - Instagram: ${site.instagram}
 
 ## Rooms
-${rooms.map((r) => `- [${r.data.name}](${url('/stay/#' + r.id)}): ${r.data.line} Sleeps ${r.data.sleeps.toLowerCase()}.`).join('\n')}
+${rooms.map((r) => `- [${r.data.name}](${url(`/stay/${r.id}/`)}): ${r.data.line} Sleeps ${r.data.sleeps.toLowerCase()}.`).join('\n')}
 
 ## Questions
 ${questions.map((q) => `- ${q.data.q} ${q.data.a}`).join('\n')}

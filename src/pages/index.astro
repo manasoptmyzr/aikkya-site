@@ -32,7 +32,7 @@ Check-out Date :
 (Your Name)`;
 const pairSizes = '(min-width: 1480px) 688px, (min-width: 640px) 47vw, 100vw';
 ---
-<Base schema={lodging(rooms.map((r) => r.data))}>
+<Base schema={lodging(rooms.map((r) => ({ id: r.id, ...r.data })))}>
   <BannerSlideshow />
   <div class="home-story">
     <h1 class="visually-hidden">Aikkya</h1>

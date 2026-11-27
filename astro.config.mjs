@@ -13,6 +13,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
+      // Coming-soon pages (they also carry noindex). Remove a line when the page gets real content.
+      filter: (page) => !['/places-around/', '/store/'].some((p) => page.endsWith(p)),
       // Journal posts tell search engines when they were written.
       serialize(item) {
         const date = item.url.match(/\/journal\/(\d{4}-\d{2}-\d{2})-/)?.[1];

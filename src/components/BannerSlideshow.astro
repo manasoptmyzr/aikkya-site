@@ -45,8 +45,8 @@ const slides = [
       <button type="button" data-dot={i} aria-label={`Show picture ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}><span aria-hidden="true"></span></button>
     ))}
   </div>
-  <button class="playback" type="button" data-playback hidden>Pause slideshow</button>
-  <span id="banner-help" class="visually-hidden">Choose a dot to see that picture. Use the pause control to pause or resume the slideshow.</span>
+  <button class="playback" type="button" data-playback data-no-text hidden>Pause slideshow</button>
+  <span id="banner-help" class="visually-hidden" data-no-text>Choose a dot to see that picture. Use the pause control to pause or resume the slideshow.</span>
 </aikkya-banner>
 
 <style>

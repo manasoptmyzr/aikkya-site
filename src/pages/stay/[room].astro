@@ -15,8 +15,14 @@ export async function getStaticPaths() {
 const { room } = Astro.props;
 const names = { 'kintsugi': 'Kintsugi', 'a-frame-of-mind': 'A-frame of Mind', 'wabi-sabi': 'Wabi Sabi' };
 const name = names[room.id] ?? room.data.name;
+// Browser tab and search-result titles. The page itself still shows just the name.
+const searchTitles = {
+  'kintsugi': 'Kintsugi, a restored stone cottage near Mukteshwar · Aikkya',
+  'a-frame-of-mind': 'A-frame of Mind, an A-frame cottage near Mukteshwar · Aikkya',
+  'wabi-sabi': 'Wabi Sabi, stone house suites near Mukteshwar · Aikkya',
+};
 ---
-<Base title={name} description={`Room photographs of ${name} at Aikkya, a farm stay in Seetla, near Mukteshwar in Kumaon.`}>
+<Base title={name} searchTitle={searchTitles[room.id]} description={`${name}: ${room.data.line} Sleeps ${room.data.sleeps.toLowerCase()}. At Aikkya, a farm stay in Seetla, near Mukteshwar in Kumaon.`}>
   <div class="room-heading">
     <h1>{name}</h1>
   </div>

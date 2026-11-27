@@ -9,14 +9,19 @@ import { lodging, website } from '../schema';
 
 interface Props {
   title?: string;
+  // The browser tab and search-result title, if it should say more than the page name.
+  // Doesn't change anything shown on the page or in link previews.
+  searchTitle?: string;
+  // Keeps a page out of search engines, the sitemap and llms.txt (for "coming soon" pages).
+  noindex?: boolean;
   description?: string;
   image?: string;
   schema?: object | object[];
   published?: Date;
 }
 
-const { title, description = site.description, image = '/og.jpg', schema, published } = Astro.props;
-const fullTitle = title ? `${title} · ${site.fullName}` : `${site.fullName} · farm stay in Seetla, near Mukteshwar`;
+const { title, searchTitle, noindex, description = site.description, image = '/og.jpg', schema, published } = Astro.props;
+const fullTitle = searchTitle ?? (title ? `${title} · ${site.fullName}` : `${site.fullName} · farm stay in Seetla, near Mukteshwar, Uttarakhand`);
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -52,7 +57,7 @@ const schemas = notFound ? [] : [website(), ...(hasLodging ? [] : [lodging()]), 
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    {notFound && <meta name="robots" content="noindex" />}
+    {(notFound || noindex) && <meta name="robots" content="noindex" />}
 
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>

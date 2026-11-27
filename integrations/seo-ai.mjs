@@ -41,6 +41,11 @@ turndown.addRule('hidden', {
   filter: (node) => node.getAttribute && node.getAttribute('aria-hidden') === 'true',
   replacement: () => '',
 });
+// Controls (like the slideshow's pause button) mean nothing in a text copy.
+turndown.addRule('controls', {
+  filter: (node) => node.getAttribute && node.hasAttribute('data-no-text'),
+  replacement: () => '',
+});
 turndown.addRule('picture', {
   filter: 'picture',
   replacement: (_, node) => {
@@ -158,7 +163,9 @@ export default function seoAi() {
           const text = main?.text ?? '';
           for (const re of BANNED) if (re.test(text)) problem(`says "${text.match(re)[0]}"; Aikkya doesn't take bookings online`);
 
-          if (notFoundPage || !main) continue;
+          // Coming-soon pages stay out of llms.txt and the plain-text copies.
+          const noindex = doc.querySelector('meta[name="robots"]')?.getAttribute('content')?.includes('noindex');
+          if (notFoundPage || noindex || !main) continue;
           const footer = doc.querySelector('footer.foot');
           const toMarkdown = (html) =>
             turndown.turndown(html).replace(/^[ \t\u00a0]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();

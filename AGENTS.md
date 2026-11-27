@@ -79,6 +79,9 @@ These keep the site quick on a phone in the hills and easy for search engines an
 
 Make `src/pages/<name>.astro` using the `Base` layout with a `title` and a `description` (50 to 160 characters), exactly one `<h1>`, and add it to the menu in `src/components/Header.astro`. The sitemap, markdown copy, llms.txt entry and checks happen by themselves.
 
+- `searchTitle` (optional) sets the browser-tab and Google title when it should say more than the page name, for example `Kintsugi, a restored stone cottage near Mukteshwar · Aikkya`. Nothing on the page changes. Keep it under 60 characters, with the page's own name first.
+- A page that only says "coming soon" gets `noindex` on `Base` and a line in the sitemap filter in `astro.config.mjs`, so search engines and AI tools don't see an empty page. Right now that's Places Around and Store. When one gets real content, remove both.
+
 ## Common jobs
 
 ### Add a journal post

@@ -4,7 +4,7 @@ import { site, rupees } from './site';
 
 const base = import.meta.env.SITE.replace(/\/$/, '');
 
-export const lodging = (rooms: { name: string; line: string; sleeps: string }[] = []) => ({
+export const lodging = (rooms: { id?: string; name: string; line: string; sleeps: string; photos?: { src: { src: string } }[] }[] = []) => ({
   '@context': 'https://schema.org',
   '@type': 'BedAndBreakfast',
   '@id': `${base}/#aikkya`,
@@ -45,7 +45,13 @@ export const lodging = (rooms: { name: string; line: string; sleeps: string }[] 
     'Sunset deck',
     '7.5 acres of orchard and forest trails',
   ].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
-  containsPlace: rooms.map((r) => ({ '@type': 'HotelRoom', name: r.name, description: `${r.line} Sleeps ${r.sleeps.toLowerCase()}.` })),
+  containsPlace: rooms.map((r) => ({
+    '@type': 'HotelRoom',
+    name: r.name,
+    description: `${r.line} Sleeps ${r.sleeps.toLowerCase()}.`,
+    ...(r.id && { url: `${base}/stay/${r.id}/` }),
+    ...(r.photos?.[0] && { image: `${base}${r.photos[0].src.src}` }),
+  })),
 });
 
 export const website = () => ({
