@@ -1,9 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Seam from '../components/Seam.astro';
 import RoomCards from '../components/RoomCards.astro';
-import { site, rupees, whatsappLink } from '../site';
+import { site, rupees } from '../site';
 import { lodging } from '../schema';
 
 const rooms = (await getCollection('rooms')).sort((a, b) => a.data.order - b.data.order);
@@ -17,9 +16,11 @@ const p = site.prices;
 >
   <RoomCards />
 
-  <Seam />
-
-  <section class="text">
-    <p><a class="say" href={whatsappLink()}>Write to us on WhatsApp</a></p>
+  <section class="text stay-conversation">
+    <p>If you’re considering a stay at Aikkya, we’d love to hear from you before you book. A little conversation gives us a chance to share more about life here, understand what you’re looking forward to, and answer any questions you may have. That way, you can get a better sense of the place and decide if it’s somewhere you’d enjoy spending a few days.</p>
   </section>
 </Base>
+
+<style>
+  .stay-conversation { text-align: justify; text-align-last: left; hyphens: auto; }
+</style>

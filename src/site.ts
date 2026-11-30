@@ -10,6 +10,7 @@ export const site = {
     'A farm stay on a quiet hillside in Seetla, near Mukteshwar in Kumaon. Restored stone houses, an A-frame, home cooking and sunsets, with Shivani and Avijeet.',
 
   phone: '+91 96500 30634',
+  email: 'stay@aikkya.com',
   whatsapp: '919650030634',
   instagram: 'https://www.instagram.com/aikkyafarms/',
   instagramHandle: '@aikkyafarms',
