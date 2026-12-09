@@ -6,7 +6,7 @@ const a = site.address;
   <div class="wide">
     <div class="cols">
       <div>
-        <p class="name">{site.name} <span class="indic">{site.scripts.hindi} · {site.scripts.bangla}</span></p>
+        <p class="name">{site.name} <span class="name-hindi" lang="hi">{site.scripts.hindi}</span> · <span class="name-bangla" lang="bn">{site.scripts.bangla}</span></p>
         <p>{a.street}, {a.locality}</p>
         <p>{a.district} district, {a.region} {a.postalCode}</p>
         <p><a href={site.mapUrl}>Open in Google Maps</a></p>
@@ -15,3 +15,8 @@ const a = site.address;
     <p class="fine">This site has no cookies and no trackers.</p>
   </div>
 </footer>
+
+<style>
+  .name-hindi { font-family: 'Kalam Aikkya', var(--indic); font-weight: 700; }
+  .name-bangla { font-family: 'Galada Aikkya', var(--indic); font-weight: 400; }
+</style>

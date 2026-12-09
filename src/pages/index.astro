@@ -62,13 +62,12 @@ const pairSizes = '(min-width: 1480px) 688px, (min-width: 640px) 47vw, 100vw';
         <figure class="harvest"><Photo src={harvest} alt="A bowl of harvested fruit held in the orchard" sizes={pairSizes} /></figure>
         <figure><Photo src={food} alt="A home-cooked meal with rice served in a bowl" sizes={pairSizes} /></figure>
       </div>
-      <p class="caption">Our bread is baked in-house or comes from local bakers.</p>
+      <p class="caption">Our bread is baked in-house or comes from local bakers. Coffee is sourced from single-origin estates in Coorg and elsewhere, and we grind it fresh here.</p>
       <div class="mosaic">
         <figure class="tall"><Photo src={bread} alt="Fresh bread held on a wooden board in the Aikkya kitchen" sizes={pairSizes} /></figure>
         <figure class="coffee-view"><Photo src={coffee} alt="A glass of coffee with the hills and sunset beyond" sizes={pairSizes} /></figure>
         <figure><Photo src={beans} alt="Coffee beans and a coffee pot on a wooden surface" sizes={pairSizes} /></figure>
       </div>
-      <p class="caption">We source single-origin coffee from estates in Coorg and elsewhere, and grind it fresh here.</p>
       <p class="meal-link">You can <a href="/spaces/#aikkya-menu"><strong><em>Pre-Book a Meal</em></strong></a> with us if you are in the area.</p>
     </section>
     <section class="chapter" aria-label="Sunsets and Himalayan views">
@@ -89,6 +88,10 @@ const pairSizes = '(min-width: 1480px) 688px, (min-width: 640px) 47vw, 100vw';
     </section>
     <section class="stay-notes" aria-labelledby="stay-notes-heading">
       <h2 id="stay-notes-heading">A few things to know before you choose to stay with us :</h2>
+      <div class="stay-note">
+        <h3><strong>Minimum Stay</strong></h3>
+        <p>While we recommend a three-night stay at Aikkya to feel at home, we have a minimum stay requirement of two nights.</p>
+      </div>
       <div class="stay-note">
         <h3><strong>No Room Service</strong></h3>
         <p>All meals and snacks are served and eaten in the dining area or outside. We do not serve food in the rooms.</p>
@@ -115,8 +118,9 @@ const pairSizes = '(min-width: 1480px) 688px, (min-width: 640px) 47vw, 100vw';
       </div>
       <div class="stay-note">
         <h3><strong>A Handful of Guests</strong></h3>
+        <p>Aikkya can comfortably accommodate 4 couples or a group of 12–13 guests.</p>
         <p>We have consciously chosen to welcome only a handful of guests at a time. It helps us be gentler on the land, gives us time to get to know the people who visit, and allows Aikkya to remain the home it was always meant to be.</p>
-        <p>We hope to share it with people who appreciate the little things, respect the surroundings, and are happy to experience life here as it is.</p>
+        <p>We hope to share Aikkya with people who appreciate the little things, respect the surroundings, and are happy to experience life here as it is.</p>
       </div>
       <div class="connect-action"><a class="connect-tab" href={whatsappLink(connectMessage)} target="_blank" rel="noopener noreferrer">Let’s connect</a></div>
     </section>
@@ -139,7 +143,7 @@ const pairSizes = '(min-width: 1480px) 688px, (min-width: 640px) 47vw, 100vw';
   .coffee-view :global(img) { object-position: center bottom; }
   .harvest :global(img) { object-position: center 25%; transform: scale(1.045); }
   .caption { margin: 0.8rem 0 !important; text-align: justify; text-align-last: left; hyphens: auto; }
-  .meal-link { text-align: center; margin-top: 2rem; }
+  .chapter > .meal-link { width: fit-content; max-width: 100%; margin: 2rem auto 1.25rem; padding: 0.85em 1.15em; text-align: center; text-align-last: center; hyphens: none; background: #f4ecdf; color: var(--coffee); border: 5px solid #fff; outline: 8px solid #f4ecdf; border-radius: clamp(1.04rem, 1.95vw, 1.625rem); }
   .stay-notes { margin: clamp(2rem, 4vw, 4rem) 0 0; padding: clamp(1.25rem, 3vw, 2.5rem); background: #f4ecdf; border-radius: var(--photo-radius); }
   .stay-notes h2 { font-size: 1.25em; line-height: 1.3; text-align: center; margin-bottom: 1em; }
   .stay-note + .stay-note { margin-top: clamp(1.1rem, 2vw, 1.75rem); }

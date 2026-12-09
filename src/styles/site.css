@@ -1,3 +1,21 @@
+/* Handwritten lettering used only for the Hindi and Bengali footer names. */
+@font-face {
+  font-family: 'Kalam Aikkya';
+  src: url('/fonts/kalam-aikkya.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+@font-face {
+  font-family: 'Galada Aikkya';
+  src: url('/fonts/galada-aikkya.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
+
   @font-face {
     font-family: 'TC Jimmy Serif Pro';
     src: url('/fonts/tc-jimmy-serif-pro-bold.otf') format('opentype');
